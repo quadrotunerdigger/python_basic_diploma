@@ -3,8 +3,8 @@ import logging
 from aiogram.filters import Command
 from aiogram.types import Message
 
-import utils.loader
-from utils.loader import Dispatcher, dp
+import loader
+from loader import Dispatcher, dp
 from utils.logger import log_async_handler
 
 logging = logging.getLogger(__name__)
@@ -35,7 +35,7 @@ async def stop_commands_handler(message: Message) -> None:
         f"Пользователь {message.from_user.first_name} вызвал команду остановки бота."
     )
 
-    utils.loader.stop_command = True
+    loader.stop_command = True
     await message.answer("Бот остановлен!")
     logging.info("Остановка polling от Dispatcher dp.")
     await dp.stop_polling()

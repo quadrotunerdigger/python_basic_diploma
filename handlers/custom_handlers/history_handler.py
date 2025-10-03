@@ -8,7 +8,7 @@ from peewee import fn
 
 from database.models import FoundHistory
 from states.states import MyStates
-from utils.loader import Dispatcher, dp
+from loader import Dispatcher, dp
 from utils.logger import log_async_handler
 
 def register_handlers(dp: Dispatcher):
@@ -81,8 +81,8 @@ async def history_date_command_handler(message: Message, state: FSMContext):
 
     # Абсолютный путь к папке database
     current_dir = os.path.abspath(os.path.dirname(__file__))
-    # Полный путь к папке utils (два уровня выше + history)
-    utils_path = os.path.abspath(os.path.join(current_dir, '..', '..', 'history'))
+    # Полный путь к папке history (два уровня выше)
+    utils_path = os.path.abspath(os.path.join(current_dir, '..', '..', 'database', 'history'))
     # Создаем папку utils, если её нет (на всякий случай)
     os.makedirs(utils_path, exist_ok=True)
     # Путь к файлу базы данных found_history.db в папке utils

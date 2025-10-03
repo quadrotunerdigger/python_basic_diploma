@@ -8,7 +8,7 @@ from api.api import (ClientCustomError, ClientRequestError, TimeoutCustomError,
                      fetch_json)
 from config_data.config import headers, url_kp
 from states.states import MyStates
-from utils.loader import Dispatcher, dp
+from loader import Dispatcher, dp
 from utils.logger import log_async_handler
 from utils.validators import clean_text
 

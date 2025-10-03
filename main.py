@@ -1,5 +1,5 @@
 import os
-import utils.loader
+import loader
 from config_data.config import DATE_TIME_FORMAT
 from database.db import create_connect_models
 from handlers.custom_handlers import (amount_handler, genre_handler,
@@ -10,7 +10,7 @@ from handlers.custom_handlers import (amount_handler, genre_handler,
 from handlers.custom_handlers.history_handler import \
     history_date_command_handler
 from handlers.default_handlers import echo, help, start
-from utils.loader import Dispatcher, bot, dp
+from loader import Dispatcher, bot, dp
 from utils.utilities import register_date_handlers
 
 
@@ -68,7 +68,7 @@ async def main() -> None:
     finally:
         await bot.session.close()
 
-        if utils.loader.stop_command:
+        if loader.stop_command:
             print('\nБот остановлен по команде "/stop" из чата.')
             logging.info('Бот остановлен по команде "/stop" из чата.')
 
@@ -80,15 +80,16 @@ if __name__ == "__main__":
     # Абсолютный путь к папке utils
     current_dir = os.path.abspath(os.path.dirname(__file__))
     # Полный путь к папке utils (на уровне utils)
-    utils_path = os.path.abspath(os.path.join(current_dir, 'logs'))
+    logs_path = os.path.abspath(os.path.join(current_dir, 'utils', 'logs'))
     # Создаем папку logs, если её нет (на всякий случай)
-    os.makedirs(utils_path, exist_ok=True)
+    os.makedirs(logs_path, exist_ok=True)
     # Путь к файлу логов logs.log в папке logs
-    filename_path = os.path.join(utils_path, 'logs.log')
+    filename_path = os.path.join(logs_path, 'logs.log')
 
     logging.basicConfig(
         filename=filename_path,
         filemode="a",
+        encoding="utf-8",
         datefmt=DATE_TIME_FORMAT,
         format="%(asctime)s - %(levelname)s - %(message)s",
         level=logging.INFO,

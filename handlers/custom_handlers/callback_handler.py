@@ -4,7 +4,7 @@ import re
 from aiogram.types import CallbackQuery, LinkPreviewOptions
 
 from database.models import FoundHistory
-from utils.loader import Dispatcher, dp
+from loader import Dispatcher, dp
 from utils.logger import log_async_handler
 from utils.utilities import print_found_history, print_search_history
 

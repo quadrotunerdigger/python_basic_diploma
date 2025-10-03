@@ -5,42 +5,9 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
 from states.states import MyStates
-from utils.loader import Dispatcher, dp
+from loader import Dispatcher, dp
 from utils.logger import log_async_handler
-from utils.validators import validate_rating
-
-
-class RatingNotANumberError(ValueError):
-    """
-    Пользовательская ошибка для случая, когда рейтинг не является числом.
-
-    Класс-наследник ValueError, используется для обозначения ошибки
-    при неверном формате рейтинга (нечисловом вводе).
-    """
-
-    pass
-
-
-class RatingOutOfRangeError(ValueError):
-    """
-    Ошибка при выходе введённого рейтинга за допустимый диапазон.
-
-    Наследуется от ValueError и указывает, что значение рейтинга выходит
-    за пределы допустимого диапазона (например, не в пределах 1-10).
-    """
-
-    pass
-
-
-class RatingRangeInvalidError(ValueError):
-    """
-    Исключение для случая некорректного диапазона рейтинга.
-
-    Используется, когда начальное значение диапазона рейтинга больше конечного.
-    Наследуется от ValueError.
-    """
-
-    pass
+from utils.validators import validate_rating, RatingNotANumberError, RatingRangeInvalidError, RatingOutOfRangeError
 
 
 logging = logging.getLogger(__name__)

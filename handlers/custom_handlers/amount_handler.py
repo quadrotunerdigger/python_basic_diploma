@@ -13,7 +13,7 @@ from api.api import (ClientCustomError, ClientRequestError, TimeoutCustomError,
 from config_data.config import headers, url_kp
 from database.models import FoundHistory, SearchHistory
 from states.states import MyStates
-from utils.loader import Dispatcher, dp
+from loader import Dispatcher, dp
 from utils.logger import log_async_handler
 from utils.utilities import (print_found_history, print_fsm_data,
                              print_search_history)
@@ -256,7 +256,7 @@ async def answer_amount_handler(message: Message, state: FSMContext) -> None:
                 )
         else:
             # Если список результатов пуст, то информируем пользователя, что фильмы/сериалы с таким названием и жанром не найдены
-            if not found_info.get("docs", []):
+            if not found_info.get("docs", []) or not found_info:
                 await message.answer(
                     f'Фильмы/Сериалы с названием "{data_name}" в жанре "{data_genre}" не найдены. Повторите поиск /movie_search или вернитесь в /help'
                 )
@@ -427,7 +427,7 @@ async def answer_amount_handler(message: Message, state: FSMContext) -> None:
                 )
         else:
             # Если список результатов пуст, то информируем пользователя, что фильмы/сериалы с таким названием и жанром не найдены
-            if not found_info.get("docs", []):
+            if not found_info.get("docs", []) or not found_info:
                 await message.answer(
                     f'Фильмы/Сериалы по рейтингу "{data_rating}" в жанре "{data_genre}" не найдены. Повторите поиск /movie_by_rating или вернитесь в /help'
                 )
@@ -638,7 +638,7 @@ async def answer_amount_handler(message: Message, state: FSMContext) -> None:
                 )
         else:
             # Если список результатов пуст, то информируем пользователя, что фильмы/сериалы с таким названием и жанром не найдены
-            if not found_info.get("docs", []):
+            if not found_info.get("docs", []) or not found_info:
                 await message.answer(
                     f'Фильмы/Сериалы с бюджетом "{data_low_budget_movie}" в жанре "{data_genre}" не найдены. Повторите поиск /low_budget_movie или вернитесь в /help'
                 )
@@ -848,7 +848,7 @@ async def answer_amount_handler(message: Message, state: FSMContext) -> None:
                 )
         else:
             # Если список результатов пуст, то информируем пользователя, что фильмы/сериалы с таким названием и жанром не найдены
-            if not found_info.get("docs", []):
+            if not found_info.get("docs", []) or not found_info:
                 await message.answer(
                     f'Фильмы/Сериалы с бюджетом "{data_high_budget_movie}" в жанре "{data_genre}" не найдены. Повторите поиск /high_budget_movie или вернитесь в /help'
                 )

@@ -7,7 +7,7 @@ from aiogram.types import Message
 from handlers.default_handlers.help import help_commands_handler
 from handlers.default_handlers.start import start_command_handler
 from states.states import MyStates
-from utils.loader import Dispatcher, dp
+from loader import Dispatcher, dp
 from utils.logger import log_async_handler
 
 

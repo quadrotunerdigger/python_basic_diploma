@@ -1,23 +1,18 @@
 import os
 from dotenv import load_dotenv, find_dotenv
 
-current_dir = os.path.abspath(os.path.dirname(__file__))
-env_path = os.path.join(current_dir, "..", "utils", ".env")
-env_path = os.path.abspath(env_path)  # нормализуем путь
-
-# Проверяем наличие файла .env
-from dotenv import find_dotenv
-
-if not os.path.exists(env_path):
+if not find_dotenv():
     exit("Переменные окружения не загружены т.к отсутствует файл .env")
 else:
-    load_dotenv(env_path)
+    load_dotenv()
 
 # Токен бота Telegram для авторизации и работы с Bot API
 TOKEN = os.getenv("BOT_TOKEN")
+# TOKEN = "8383766434:AAE5HRAnq9v0WNPZv5KptCJd7CwjTfepDXM"
 
 # Ключ API для доступа к неофициальному API КиноПоиска (https://api.kinopoisk.dev)
 KP_API_KEY = os.getenv("KP_API_KEY")
+# KP_API_KEY = "1R57NPR-YKGM9TZ-PNRD8YF-37GZKVA"
 
 # Базовый URL для запросов к API КиноПоиска
 url_kp = "https://api.kinopoisk.dev"

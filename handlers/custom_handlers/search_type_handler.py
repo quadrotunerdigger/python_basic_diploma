@@ -5,7 +5,7 @@ from aiogram.types import Message
 from handlers.custom_handlers.history_handler import \
     history_date_command_handler
 from states.states import MyStates
-from utils.loader import Dispatcher, dp
+from loader import Dispatcher, dp
 from utils.logger import log_async_handler
 from utils.utilities import register_date_handlers
 
